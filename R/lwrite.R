@@ -230,7 +230,8 @@ lwrite <- function(list,model,dir=".",path.format,lists.as.subdirs=FALSE,name.al
   dir.model <-
     dirname(applyFunPath(fun.path,name="dummy",model=model,script=script.outer,subdir=subdir,quiet=TRUE))
 
-  OutputDirCreate(dir.model)
+  ## don't create directories when only showing outputs
+  if(!isFALSE(list(...)$save)) OutputDirCreate(dir.model)
 
   ## make sure list2 is a list of lists
   nolist <- list[!sapply(list,is.listnotplot)]

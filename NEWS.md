@@ -1,3 +1,19 @@
+# tracee 0.1.1
+
+## Bugfixes
+* Outputs that are shown rather than saved (`save=FALSE`) are now stamped
+  exactly like saved outputs. Previously, plots shown by `ggwrite()` were
+  not stamped, and only the first plot in a list was shown.
+
+* `ftwrite()` and `lwrite()` now display flextables when `show=TRUE`,
+  including inside loops and in knitr/rmarkdown documents. Previously
+  the table was only returned and therefore not shown in many cases.
+
+* `lwrite()` no longer creates output directories when `save=FALSE`.
+
+* `writeFlextab()` passed arguments to `ftwrite()` in the wrong order.
+
+
 # tracee 0.1.0
 
 This version comes with several improvements, new functions and bugfixes. While previous versions provided functions to save to tables and figures with stamps, version 0.1.0 improves the consistency of those functions, adds a consistent framework to define file path and naming based on output name, model name and script name. This means one can freely define if outputs should be saved in folders and with file names based on a model name and or a script name. If saving a plot object, $p$, this could look like

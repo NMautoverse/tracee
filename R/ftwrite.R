@@ -238,25 +238,24 @@ ftwriteOne <- function(ft,file,formats,save=TRUE,show=!save,quiet=FALSE,script,t
   ##all.files <- fnExtension(file,formats)
 
   if(missing(save)||is.null(save)) save <- TRUE
-  if(!save) {
-    if(show){
-      return(ft)
-    } else {
-      return(invisible(ft))
-    }
-  }
   if(missing(stamp.ft.style)) stamp.ft.style <- NULL
   if(missing(fun.path)) fun.path <- NULL
+  if(missing(script)) script <- NULL
+  if(missing(time)) time <- NULL
+  if(missing(model)) model <- NULL
+
+  if(!save) {
+    ## stamp as if it had been saved, so the shown table matches the file
+    ft <- ftstamp(ft=ft,file=file,script=script,time=time,model=model,stamp.ft.style=stamp.ft.style,
+                  stamp.format=stamp.format,stamp.funs=stamp.funs)
+    if(show) showFlextable(ft)
+    return(invisible(ft))
+  }
 
   if(missing(formats)||is.null(formats)) {
     ## formats <- sub(".*\\.(.+)$","\\1",file)
     formats <- fnExtension(file)
   }
-
-
-  if(missing(script)) script <- NULL
-  if(missing(time)) time <- NULL
-  if(missing(model)) model <- NULL
 
   ## if(lists.as.subdirs){
   ##   if(!is.null(fun.path)) file <- fun.path(name=,model=model,subdir=name)
@@ -289,9 +288,27 @@ ftwriteOne <- function(ft,file,formats,save=TRUE,show=!save,quiet=FALSE,script,t
   
   
   if(show){
-    return(ft)
+    ## show the stamped table (as stamped for the last format)
+    showFlextab <- ftstamp(ft=ft,file=fnExtension(file,formats[length(formats)]),script=script,time=time,model=model,
+                           stamp.ft.style=stamp.ft.style,stamp.format=stamp.format,stamp.funs=stamp.funs)
+    showFlextable(showFlextab)
   }
   invisible(silent)
   
 
+}
+
+##' Display a flextable on the current graphics device
+##'
+##' Draws the flextable as a grob so that it is shown the same way as
+##' plots - in the plot window, and as a figure in knitr/rmarkdown
+##' documents. This also works when called inside loops or nested
+##' functions, where auto-printing does not happen.
+##' @param ft A flextable object.
+##' @return \code{NULL}, invisibly.
+##' @keywords internal
+showFlextable <- function(ft){
+  grid::grid.newpage()
+  grid::grid.draw(flextable::gen_grob(ft, fit = "auto", just = "center"))
+  invisible(NULL)
 }

@@ -245,6 +245,8 @@ if(FALSE) {
   ##### Check inputs
   
   if(missing(file)) file <- NULL
+  ## keep the requested file name for the stamp when the plot is only shown
+  file.stamp <- file
   if(!save) {
     file <- NULL
     if(onefile) onefile <- TRUE
@@ -305,7 +307,8 @@ if(FALSE) {
   }
 
   if(show){
-    writeObj(plot, file=NULL,  script=script, time=time,model=model, res=res, paper=paper,formats=NULL,canvas=NULL,fun.path=NULL,subdir=subdir,onefile=onefile,stamp.format=stamp.format,stamp.funs=stamp.funs,stamp.gg.style=stamp.gg.style)
+    writeObj(plot, file=NULL,  script=script, time=time,model=model, res=res, paper=paper,formats=NULL,canvas=NULL,fun.path=NULL,subdir=subdir,onefile=onefile,stamp.format=stamp.format,stamp.funs=stamp.funs,stamp.gg.style=stamp.gg.style,
+             file.stamp=if(length(file.stamp)==1) file.stamp else NULL)
   }
   invisible(NULL)
 }
@@ -513,16 +516,13 @@ writeObj <- function(plot,file,script,time,model=model,onefile,use.names=FALSE,f
 
 
     if (type=="x11"){
-      
-      write1(plot[[1]],type="x11")
-      if(Nplots>1){
-        silent <- lapply(2:Nplots,function(I){
-          write1(plot=plot[[I]],type=type,size=size,subdir=subdir,
-                 fun.path=fun.path,
-                 script=script,time=time,model=model,
-                 method.png=method.png,quiet=quiet)
-        })
-      }
+      ## show all plots, stamped like when saved
+      silent <- lapply(seq_len(Nplots),function(I){
+        write1(plot=plot[[I]],type=type,size=size,subdir=subdir,
+               fun.path=fun.path,
+               script=script,time=time,model=model,
+               method.png=method.png,quiet=quiet,...)
+      })
     } else {
 
       if(!use.names){
@@ -666,7 +666,7 @@ writeObj <- function(plot,file,script,time,model=model,onefile,use.names=FALSE,f
 ##' @keywords internal
 ## Don't export
 write1 <- function(plot,fn=NULL,type=NULL,onefile=FALSE,size,script,time,model,quiet=FALSE,subdir=NULL,method.png=c("ragg","png"),
-                   fun.path=NULL,stamp.format=NULL,stamp.funs=NULL,stamp.gg.style=NULL,...){  
+                   fun.path=NULL,stamp.format=NULL,stamp.funs=NULL,stamp.gg.style=NULL,file.stamp=NULL,...){  
   
   ## print(str(size))
   if(is.null(plot)) {
@@ -685,7 +685,7 @@ write1 <- function(plot,fn=NULL,type=NULL,onefile=FALSE,size,script,time,model,q
   if(!is.null(subdir) && subdir=="") subdir <- NULL
   method.png <- match.arg(method.png)
   
-  plot <- ggstamp(plot,script=script,file=fn,time=time,model=model,size=size,
+  plot <- ggstamp(plot,script=script,file=if(is.null(fn)) file.stamp else fn,time=time,model=model,size=size,
                   stamp.format=stamp.format,stamp.funs=stamp.funs,
                   stamp.gg.style=stamp.gg.style)
 
