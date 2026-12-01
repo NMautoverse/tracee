@@ -1,5 +1,29 @@
 # Changelog
 
+## tracee 0.1.1
+
+### Bugfixes
+
+- Outputs that are shown rather than saved (`save=FALSE`) are now
+  stamped exactly like saved outputs. Previously, plots shown by
+  [`ggwrite()`](https://nmautoverse.github.io/tracee/reference/ggwrite.md)
+  were not stamped, and only the first plot in a list was shown.
+
+- [`ftwrite()`](https://nmautoverse.github.io/tracee/reference/ftwrite.md)
+  and
+  [`lwrite()`](https://nmautoverse.github.io/tracee/reference/lwrite.md)
+  now display flextables when `show=TRUE`, including inside loops and in
+  knitr/rmarkdown documents. Previously the table was only returned and
+  therefore not shown in many cases.
+
+- [`lwrite()`](https://nmautoverse.github.io/tracee/reference/lwrite.md)
+  no longer creates output directories when `save=FALSE`.
+
+- [`writeFlextab()`](https://nmautoverse.github.io/tracee/reference/ftwrite.md)
+  passed arguments to
+  [`ftwrite()`](https://nmautoverse.github.io/tracee/reference/ftwrite.md)
+  in the wrong order.
+
 ## tracee 0.1.0
 
 CRAN release: 2026-11-24

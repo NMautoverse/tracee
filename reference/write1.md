@@ -28,6 +28,7 @@ write1(
   stamp.format = NULL,
   stamp.funs = NULL,
   stamp.gg.style = NULL,
+  file.stamp = NULL,
   ...
 )
 ```

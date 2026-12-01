@@ -34,6 +34,16 @@
     </div>
 
     <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.1" id="tracee-011">tracee 0.1.1<a class="anchor" aria-label="anchor" href="#tracee-011"></a></h2>
+<div class="section level3">
+<h3 id="bugfixes-0-1-1">Bugfixes<a class="anchor" aria-label="anchor" href="#bugfixes-0-1-1"></a></h3>
+<ul><li><p>Outputs that are shown rather than saved (<code>save=FALSE</code>) are now stamped exactly like saved outputs. Previously, plots shown by <code><a href="../reference/ggwrite.html">ggwrite()</a></code> were not stamped, and only the first plot in a list was shown.</p></li>
+<li><p><code><a href="../reference/ftwrite.html">ftwrite()</a></code> and <code><a href="../reference/lwrite.html">lwrite()</a></code> now display flextables when <code>show=TRUE</code>, including inside loops and in knitr/rmarkdown documents. Previously the table was only returned and therefore not shown in many cases.</p></li>
+<li><p><code><a href="../reference/lwrite.html">lwrite()</a></code> no longer creates output directories when <code>save=FALSE</code>.</p></li>
+<li><p><code><a href="../reference/ftwrite.html">writeFlextab()</a></code> passed arguments to <code><a href="../reference/ftwrite.html">ftwrite()</a></code> in the wrong order.</p></li>
+</ul></div>
+</div>
+    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="tracee-010">tracee 0.1.0<a class="anchor" aria-label="anchor" href="#tracee-010"></a></h2><p class="text-muted">CRAN release: 2026-11-24</p>
 <p>This version comes with several improvements, new functions and bugfixes. While previous versions provided functions to save to tables and figures with stamps, version 0.1.0 improves the consistency of those functions, adds a consistent framework to define file path and naming based on output name, model name and script name. This means one can freely define if outputs should be saved in folders and with file names based on a model name and or a script name. If saving a plot object, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>, this could look like</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
