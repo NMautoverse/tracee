@@ -66,3 +66,23 @@ createStamp(
 ## Value
 
 A character string, or `NULL` if neither `script` nor `model` is given.
+
+## Examples
+
+``` r
+tracee:::createStamp(file="res/myres.png",
+script="scripts/myscript.R",
+stamp.funs=list(script=identity))
+#> [1] "Output: res/myres.png\nscripts/myscript.R"
+
+tracee:::createStamp(file="res/myres.png",
+script="scripts/myscript.R",
+stamp.funs=list(script=function(x)sprintf("Script: %s",x)))
+#> [1] "Output: res/myres.png\nScript: scripts/myscript.R"
+
+tracee:::createStamp(file="res/myres.png",
+script="scripts/myscript.R",
+stamp.funs=list(script=identity,file=identity),
+stamp.format="%script  ---  %file")
+#> [1] "scripts/myscript.R --- res/myres.png"
+```

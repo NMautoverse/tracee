@@ -9,7 +9,7 @@ in it."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">tracee</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.901</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,7 +32,7 @@ in it."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Create a stamp with script path, output file path and time stamp in it.</h1>
-      <small class="dont-index">Source: <a href="https://github.com/NMautoverse/tracee/blob/v0.1.0/R/createStamp.R" class="external-link"><code>R/createStamp.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/NMautoverse/tracee/blob/main/R/createStamp.R" class="external-link"><code>R/createStamp.R</code></a></small>
       <div class="d-none name"><code>createStamp.Rd</code></div>
     </div>
 
@@ -113,6 +113,25 @@ e.g. <code>stamp.funs = list(file = basename)</code> only changes
 <code>script</code> nor <code>model</code> is given.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="fu">tracee</span><span class="fu">:::</span><span class="fu">createStamp</span><span class="op">(</span>file<span class="op">=</span><span class="st">"res/myres.png"</span>,</span></span>
+<span class="r-in"><span>script<span class="op">=</span><span class="st">"scripts/myscript.R"</span>,</span></span>
+<span class="r-in"><span>stamp.funs<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>script<span class="op">=</span><span class="va">identity</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Output: res/myres.png\nscripts/myscript.R"</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu">tracee</span><span class="fu">:::</span><span class="fu">createStamp</span><span class="op">(</span>file<span class="op">=</span><span class="st">"res/myres.png"</span>,</span></span>
+<span class="r-in"><span>script<span class="op">=</span><span class="st">"scripts/myscript.R"</span>,</span></span>
+<span class="r-in"><span>stamp.funs<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>script<span class="op">=</span><span class="kw">function</span><span class="op">(</span><span class="va">x</span><span class="op">)</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"Script: %s"</span>,<span class="va">x</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Output: res/myres.png\nScript: scripts/myscript.R"</span>
+<span class="r-in"><span></span></span>
+<span class="r-in"><span><span class="fu">tracee</span><span class="fu">:::</span><span class="fu">createStamp</span><span class="op">(</span>file<span class="op">=</span><span class="st">"res/myres.png"</span>,</span></span>
+<span class="r-in"><span>script<span class="op">=</span><span class="st">"scripts/myscript.R"</span>,</span></span>
+<span class="r-in"><span>stamp.funs<span class="op">=</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>script<span class="op">=</span><span class="va">identity</span>,file<span class="op">=</span><span class="va">identity</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>stamp.format<span class="op">=</span><span class="st">"%script  ---  %file"</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "scripts/myscript.R --- res/myres.png"</span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

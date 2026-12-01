@@ -19,6 +19,7 @@ By the end of this vignette you will be able to:
 - Add a **stamp** to your outputs using the `script`, `time`, and
   `model` arguments, so every figure/table clearly shows which script
   produced it, when, and for which model.
+- Customize the stamp content using `stamp.format` and `stamp.funs`.
 - Control output behavior globally using a flag variable
   (e.g. `writeOutput`), so the same script can be used interactively
   (viewing results on screen) and in batch mode (saving all outputs to
@@ -48,6 +49,10 @@ writeOutput <- FALSE
 script <- "writing-outputs.Rmd"
 time   <- "2024-01-15 10:00"
 model  <- "run001"
+
+## All files written by this vignette go into this folder.
+## Paths below are given relative to the working directory, e.g.
+## "output/chickweight_lines1.png".
 ```
 
 ## 1. `ggwrite()`: saving (and viewing) plots
@@ -69,7 +74,7 @@ p1 <- ggplot(ChickWeight, aes(Time, weight, group = Chick, colour = factor(Diet)
 
 ## View on screen (save = FALSE is the default behavior we use throughout
 ## this vignette via `writeOutput`)
-ggwrite(p1, file = "chickweight_lines1.png", save = writeOutput)
+ggwrite(p1, file = "output/chickweight_lines1.png", save = writeOutput)
 ```
 
 ![Example plot of ChickWeight data saved with tracee, with a stamp
@@ -96,7 +101,7 @@ model produced it.
 
 ``` r
 
-ggwrite(p1, script = script, file = "chickweight_lines2.png",
+ggwrite(p1, script = script, file = "output/chickweight_lines2.png",
         canvas = "wide", save = writeOutput)
 ```
 
@@ -109,19 +114,76 @@ underneath.](writing-outputs_files/figure-html/ggwrite-stamp-1.png)
 
 ## Including time and model in the stamp
 ggwrite(p1, script = script, time = time, model = model,
-        file = "chickweight_lines3.png", save = writeOutput)
+        file = "output/chickweight_lines3.png", save = writeOutput)
 ```
 
 ![Example plot of ChickWeight data saved with tracee, with a stamp
 showing output file, script and time
 underneath.](writing-outputs_files/figure-html/ggwrite-stamp-2.png)
 
+### Customizing the stamp: `stamp.format` and `stamp.funs`
+
+The content of the stamp is controlled by two arguments:
+
+- `stamp.format`: a template with the placeholders `%file`, `%script`,
+  `%model`, and `%time`, using `"\n"` for line breaks. The default is
+  `"%file\n%script\n%model\n%time"`, i.e. one line per component.
+  Components that are not provided (e.g. no `model`) are left out.
+- `stamp.funs`: a named list of functions (elements `file`, `script`,
+  `model`, `time`) used to format each value before it is inserted into
+  `stamp.format`. By default, values are labelled (`"Output: ..."`,
+  `"Script: ..."`, `"Model: ..."`, `"Time: ..."`). Only the elements you
+  supply are replaced; the others keep their defaults.
+
+``` r
+
+## Show the script path without the "Script:" label
+ggwrite(p1, file = "output/res/chickweight_lines6.png", script = "scripts/myscript.R",
+        stamp.funs = list(script = identity),
+        save = writeOutput)
+```
+
+![Example plot of ChickWeight data saved with tracee, with a stamp
+showing output file, script and time
+underneath.](writing-outputs_files/figure-html/ggwrite-stamp-custom-1.png)
+
+``` r
+
+
+## Use a custom label for the script
+ggwrite(p1, file = "output/res/chickweight_lines7.png", script = "scripts/myscript.R",
+        stamp.funs = list(script = function(x) sprintf("Script: %s", x)),
+        save = writeOutput)
+```
+
+![Example plot of ChickWeight data saved with tracee, with a stamp
+showing output file, script and time
+underneath.](writing-outputs_files/figure-html/ggwrite-stamp-custom-2.png)
+
+``` r
+
+
+## Put script and output file on one line, without labels
+ggwrite(p1, file = "output/res/chickweight_lines8.png", script = "scripts/myscript.R",
+        stamp.funs = list(script = identity, file = identity),
+        stamp.format = "%script  ---  %file",
+        save = writeOutput)
+```
+
+![Example plot of ChickWeight data saved with tracee, with a stamp
+showing output file, script and time
+underneath.](writing-outputs_files/figure-html/ggwrite-stamp-custom-3.png)
+
+The placement and look of the plot stamp are controlled separately by
+`stamp.gg.style`
+(e.g. `stamp.gg.style = list(position = "left", size = 8)`).
+
 ### Multiple formats and canvas sizes at once
 
 ``` r
 
 ## Two file formats from one call
-ggwrite(p1, file = "chickweight_lines4.png",
+ggwrite(p1, file = "output/chickweight_lines4.png",
         formats = c("png", "pdf"), save = writeOutput)
 ```
 
@@ -133,7 +195,7 @@ underneath.](writing-outputs_files/figure-html/ggwrite-formats-canvas-1.png)
 
 
 ## Two canvas sizes from one call -> chickweight_small.png, chickweight_large.png
-ggwrite(p1, file = "chickweight_lines5.png",
+ggwrite(p1, file = "output/chickweight_lines5.png",
         canvas = list(small = "standard", large = "wide"),
         save = writeOutput)
 ```
@@ -155,7 +217,7 @@ p2 <- ggplot(ChickWeight, aes(Time, weight)) +
 plots <- list(lines = p1, points = p2)
 
 ## Separate files: chickweight_lines.png, chickweight_points.png
-ggwrite(plots, file = "chickweight.png", use.names = TRUE, save = writeOutput)
+ggwrite(plots, file = "output/chickweight.png", use.names = TRUE, save = writeOutput)
 ```
 
 ![Example plot of ChickWeight data saved with tracee, with a stamp
@@ -169,7 +231,7 @@ underneath.](writing-outputs_files/figure-html/ggwrite-list-2.png)
 
 
 ## Single multi-page PDF: chickweight.pdf (2 pages)
-ggwrite(plots, file = "chickweight.pdf", onefile = TRUE, save = writeOutput)
+ggwrite(plots, file = "output/chickweight.pdf", onefile = TRUE, save = writeOutput)
 ```
 
 ![Example plot of ChickWeight data saved with tracee, with a stamp
@@ -192,7 +254,7 @@ it accepts a single `flextable` object or a named list of them.
 ft1 <- flextable(head(ChickWeight, 10))
 
 ## Write a single table, format inferred from the file extension
-ftwrite(ft1, file = "chickweight_table.docx", save = writeOutput)
+ftwrite(ft1, file = "output/chickweight_table.docx", save = writeOutput)
 ```
 
 ### Stamping a table with `script`, `time`, and `model`
@@ -206,14 +268,33 @@ output.
 ``` r
 
 ftwrite(ft1, script = script, time = time, model = model,
-        file = "chickweight_table_1.docx", save = writeOutput)
+        file = "output/chickweight_table_1.docx", save = writeOutput)
 ```
+
+`stamp.format` and `stamp.funs` work the same way as for plots:
+
+``` r
+
+## Script path without label
+ftwrite(ft1, file = "output/res/chickweight_table_4.docx", script = "scripts/myscript.R",
+        stamp.funs = list(script = identity),
+        save = writeOutput)
+
+## Script and output file on one line, without labels
+ftwrite(ft1, file = "output/res/chickweight_table_5.docx", script = "scripts/myscript.R",
+        stamp.funs = list(script = identity, file = identity),
+        stamp.format = "%script  ---  %file",
+        save = writeOutput)
+```
+
+The look of the table stamp is controlled by `stamp.ft.style`
+(e.g. `stamp.ft.style = list(align = "left", size = 6)`).
 
 ### Multiple formats
 
 ``` r
 
-ftwrite(ft1, file = "chickweight_table_2.docx",
+ftwrite(ft1, file = "output/chickweight_table_2.docx",
         formats = c("docx", "html"), save = writeOutput)
 ```
 
@@ -238,7 +319,7 @@ lapply(ftables,class)
 #> [1] "flextable"
 
 ## Creates chickweight_tables_raw.docx, chickweight_tables_summary.docx
-ftwrite(tables, file = "chickweight_tables_3.docx", save = writeOutput)
+ftwrite(ftables, file = "output/chickweight_tables_3.docx", save = writeOutput)
 ```
 
 Note: writing to `png` requires a working headless-browser backend
@@ -270,7 +351,7 @@ outputs <- list(
 ## script, time, and model.
 lwrite(outputs, 
        script = script, time = time, model = model,
-       save = writeOutput)
+       dir = "output", save = writeOutput)
 ```
 
 ![Example plot of ChickWeight data saved with tracee, with a stamp
@@ -305,12 +386,12 @@ for details and for how to supply a custom path function.
 
 ``` r
 
-ggwrite(p1, file = "chickweight_lines_06.png",
+ggwrite(p1, file = "output/chickweight_lines_06.png",
         script = script, time = time, model = model,
         subdir = "exploratory",
         path.format = "%model-%name", save = writeOutput)
 
-lwrite(outputs, dir = "outputs",
+lwrite(outputs, dir = "output",
        script = script, time = time, model = model,
        path.format = "%model/%model-%name")
 ```
