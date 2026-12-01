@@ -59,4 +59,18 @@ A character string, or \code{NULL} if neither
 Create a stamp with script path, output file path and time stamp
 in it.
 }
+\examples{
+tracee:::createStamp(file="res/myres.png",
+script="scripts/myscript.R",
+stamp.funs=list(script=identity))
+
+tracee:::createStamp(file="res/myres.png",
+script="scripts/myscript.R",
+stamp.funs=list(script=function(x)sprintf("Script: \%s",x)))
+
+tracee:::createStamp(file="res/myres.png",
+script="scripts/myscript.R",
+stamp.funs=list(script=identity,file=identity),
+stamp.format="\%script  ---  \%file")
+}
 \keyword{internal}

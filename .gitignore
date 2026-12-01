@@ -42,3 +42,4 @@ docs
 tests/testthat/Rplots.pdf
 tests/testthat/outputs/
 tests/testthat/*.png
+vignettes/output/

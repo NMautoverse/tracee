@@ -28,8 +28,22 @@
 ##'     \code{label} element before preprocessing.
 ##' @return A character string, or \code{NULL} if neither
 ##'     \code{script} nor \code{model} is given.
+##' @examples
+##' tracee:::createStamp(file="res/myres.png",
+##' script="scripts/myscript.R",
+##' stamp.funs=list(script=identity))
+##' 
+##' tracee:::createStamp(file="res/myres.png",
+##' script="scripts/myscript.R",
+##' stamp.funs=list(script=function(x)sprintf("Script: %s",x)))
+##'
+##' tracee:::createStamp(file="res/myres.png",
+##' script="scripts/myscript.R",
+##' stamp.funs=list(script=identity,file=identity),
+##' stamp.format="%script  ---  %file")
 ##' @keywords internal
-## do not export.
+
+
 
 createStamp <- function(file,script,time,model,addto,stamp.format,
                         stamp.funs=list(script=function(x) paste("Script:",x),
