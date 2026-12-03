@@ -9,6 +9,16 @@
   [`ggwrite()`](https://nmautoverse.github.io/tracee/reference/ggwrite.md)
   were not stamped, and only the first plot in a list was shown.
 
+- Stamps now show the final output file name, i.e. after `path.format`,
+  `dir`, and `model`/`script` have been applied, for all writers
+  ([`ggwrite()`](https://nmautoverse.github.io/tracee/reference/ggwrite.md),
+  [`ftwrite()`](https://nmautoverse.github.io/tracee/reference/ftwrite.md),
+  [`writer()`](https://nmautoverse.github.io/tracee/reference/writer.md),
+  and
+  [`lwrite()`](https://nmautoverse.github.io/tracee/reference/lwrite.md)).
+  Previously, the stamp could show the name before formatting
+  (e.g. “a_plot.png” instead of “testOutput/model1/a_plot_model1.png”).
+
 - [`ftwrite()`](https://nmautoverse.github.io/tracee/reference/ftwrite.md)
   and
   [`lwrite()`](https://nmautoverse.github.io/tracee/reference/lwrite.md)
@@ -18,6 +28,14 @@
 
 - [`lwrite()`](https://nmautoverse.github.io/tracee/reference/lwrite.md)
   no longer creates output directories when `save=FALSE`.
+
+- [`datwrite()`](https://nmautoverse.github.io/tracee/reference/datwrite.md)
+  gains `save` and `show` arguments. With `save=FALSE`, nothing is
+  written and the head of the data is printed. Previously,
+  `lwrite(..., save=FALSE)` failed for lists that included data sets.
+
+- [`writer()`](https://nmautoverse.github.io/tracee/reference/writer.md)
+  did not pass on arguments for data sets correctly.
 
 - [`writeFlextab()`](https://nmautoverse.github.io/tracee/reference/ftwrite.md)
   passed arguments to

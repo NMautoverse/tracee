@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">tracee</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.901</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.902</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,8 +38,11 @@
 <div class="section level3">
 <h3 id="bugfixes-0-1-1">Bugfixes<a class="anchor" aria-label="anchor" href="#bugfixes-0-1-1"></a></h3>
 <ul><li><p>Outputs that are shown rather than saved (<code>save=FALSE</code>) are now stamped exactly like saved outputs. Previously, plots shown by <code><a href="../reference/ggwrite.html">ggwrite()</a></code> were not stamped, and only the first plot in a list was shown.</p></li>
+<li><p>Stamps now show the final output file name, i.e. after <code>path.format</code>, <code>dir</code>, and <code>model</code>/<code>script</code> have been applied, for all writers (<code><a href="../reference/ggwrite.html">ggwrite()</a></code>, <code><a href="../reference/ftwrite.html">ftwrite()</a></code>, <code><a href="../reference/writer.html">writer()</a></code>, and <code><a href="../reference/lwrite.html">lwrite()</a></code>). Previously, the stamp could show the name before formatting (e.g. “a_plot.png” instead of “testOutput/model1/a_plot_model1.png”).</p></li>
 <li><p><code><a href="../reference/ftwrite.html">ftwrite()</a></code> and <code><a href="../reference/lwrite.html">lwrite()</a></code> now display flextables when <code>show=TRUE</code>, including inside loops and in knitr/rmarkdown documents. Previously the table was only returned and therefore not shown in many cases.</p></li>
 <li><p><code><a href="../reference/lwrite.html">lwrite()</a></code> no longer creates output directories when <code>save=FALSE</code>.</p></li>
+<li><p><code><a href="../reference/datwrite.html">datwrite()</a></code> gains <code>save</code> and <code>show</code> arguments. With <code>save=FALSE</code>, nothing is written and the head of the data is printed. Previously, <code>lwrite(..., save=FALSE)</code> failed for lists that included data sets.</p></li>
+<li><p><code><a href="../reference/writer.html">writer()</a></code> did not pass on arguments for data sets correctly.</p></li>
 <li><p><code><a href="../reference/ftwrite.html">writeFlextab()</a></code> passed arguments to <code><a href="../reference/ftwrite.html">ftwrite()</a></code> in the wrong order.</p></li>
 </ul></div>
 </div>

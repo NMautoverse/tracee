@@ -11,7 +11,7 @@ and metadata stamping."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">tracee</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.901</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0.902</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -57,6 +57,8 @@ and metadata stamping.</p>
 <span>  subdir <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  quiet <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  fun.path <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  save <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  show <span class="op">=</span> <span class="op">!</span><span class="va">save</span>,</span>
 <span>  <span class="va">...</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
@@ -107,13 +109,25 @@ Passed to <code><a href="pathFormat.html">pathFormat</a></code>. Default (<code>
 <dd><p>Deprecated. Use <code>path.format</code>.</p></dd>
 
 
+<dt id="arg-save">save<a class="anchor" aria-label="anchor" href="#arg-save"></a></dt>
+<dd><p>Logical. If <code>FALSE</code>, nothing is written to disk.
+Default is <code>TRUE</code>.</p></dd>
+
+
+<dt id="arg-show">show<a class="anchor" aria-label="anchor" href="#arg-show"></a></dt>
+<dd><p>Logical. If <code>TRUE</code>, the head of the data set is
+printed together with the file path it would be written to.
+Default is <code>!save</code>.</p></dd>
+
+
 <dt id="arg--">...<a class="anchor" aria-label="anchor" href="#arg--"></a></dt>
 <dd><p>Additional arguments passed to NMwriteData</p></dd>
 
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A list of results from NMwriteData calls</p>
+    <p>A list of results from NMwriteData calls (<code>NULL</code>
+elements if <code>save=FALSE</code>)</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

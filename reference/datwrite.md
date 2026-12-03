@@ -18,6 +18,8 @@ datwrite(
   subdir = NULL,
   quiet = FALSE,
   fun.path = NULL,
+  save = TRUE,
+  show = !save,
   ...
 )
 ```
@@ -67,10 +69,20 @@ datwrite(
 
   Deprecated. Use `path.format`.
 
+- save:
+
+  Logical. If `FALSE`, nothing is written to disk. Default is `TRUE`.
+
+- show:
+
+  Logical. If `TRUE`, the head of the data set is printed together with
+  the file path it would be written to. Default is `!save`.
+
 - ...:
 
   Additional arguments passed to NMwriteData
 
 ## Value
 
-A list of results from NMwriteData calls
+A list of results from NMwriteData calls (`NULL` elements if
+`save=FALSE`)

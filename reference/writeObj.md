@@ -28,6 +28,7 @@ writeObj(
   subdir,
   name.all.pdf = "all.pdf",
   method.png = c("ragg", "png"),
+  file.stamp = NULL,
   ...
 )
 ```

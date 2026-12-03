@@ -17,6 +17,8 @@ datwriteOne(
   fun.path,
   subdir = NULL,
   quiet = FALSE,
+  save = TRUE,
+  show = !save,
   ...
 )
 ```
@@ -62,10 +64,18 @@ datwriteOne(
   Logical. If `TRUE`, suppresses messages about ignored `model`/`script`
   arguments from `fun.path`.
 
+- save:
+
+  Logical. Write the data to file?
+
+- show:
+
+  Logical. Print the head of the data?
+
 - ...:
 
   Additional arguments passed to NMwriteData
 
 ## Value
 
-Result from NMwriteData call
+Result from NMwriteData call, or `NULL` if `save=FALSE`
