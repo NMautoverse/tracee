@@ -14,6 +14,8 @@ datwriteOne(
   fun.path,
   subdir = NULL,
   quiet = FALSE,
+  save = TRUE,
+  show = !save,
   ...
 )
 }
@@ -37,10 +39,14 @@ datwriteOne(
 \item{quiet}{Logical. If \code{TRUE}, suppresses messages about ignored
 \code{model}/\code{script} arguments from \code{fun.path}.}
 
+\item{save}{Logical. Write the data to file?}
+
+\item{show}{Logical. Print the head of the data?}
+
 \item{...}{Additional arguments passed to NMwriteData}
 }
 \value{
-Result from NMwriteData call
+Result from NMwriteData call, or \code{NULL} if \code{save=FALSE}
 }
 \description{
 Internal function that handles writing a single data frame to file using NMwriteData.

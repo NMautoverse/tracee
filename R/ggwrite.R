@@ -245,8 +245,37 @@ if(FALSE) {
   ##### Check inputs
   
   if(missing(file)) file <- NULL
+  if(missing(script)) script <- NULL
   ## keep the requested file name for the stamp when the plot is only shown
-  file.stamp <- file
+  ## Build the names exactly as they would be when saving (element names,
+  ## extension, canvas suffix, path.format) so shown plots carry the same
+  ## stamp as the saved files.
+  file.stamp <- NULL
+  if(!is.null(file) && length(file)==1){
+    fmt1 <- if(is.null(formats)) "png" else formats[1]
+    fnbase <- fnExtension(file,fmt1)
+    canv.suffix <- tryCatch(ggwrite_names(file=fnbase,formats=fmt1,canvas=canvas)$name.file.canvas[1],
+                            error=function(e) NULL)
+    is.plotlist <- is.list(plot) && !any(c("gg","gtable")%in%class(plot))
+    if(is.plotlist){
+      nms <- names(plot)
+      if(!use.names || is.null(nms)){
+        nms <- sprintf(fmt=paste0("%0",round(log10(length(plot)))+1,"d"),seq_along(plot))
+      }
+      file.stamp <- vapply(nms,function(nm) fnAppend(fnbase,nm,allow.noext=TRUE),character(1),USE.NAMES=FALSE)
+    } else {
+      file.stamp <- fnbase
+    }
+    if(!is.null(canv.suffix) && !is.na(canv.suffix) && nzchar(canv.suffix)){
+      file.stamp <- vapply(file.stamp,function(f) fnAppend(f,canv.suffix,allow.noext=TRUE),character(1),USE.NAMES=FALSE)
+    }
+    file.stamp <- cleanFileNames(file.stamp,allow.slash=TRUE)
+    if(!is.null(fun.path)){
+      file.stamp <- vapply(file.stamp,function(f)
+        applyFunPath(fun.path,name=f,model=model,script=script,subdir=subdir,quiet=TRUE),
+        character(1),USE.NAMES=FALSE)
+    }
+  }
   if(!save) {
     file <- NULL
     if(onefile) onefile <- TRUE
@@ -308,7 +337,7 @@ if(FALSE) {
 
   if(show){
     writeObj(plot, file=NULL,  script=script, time=time,model=model, res=res, paper=paper,formats=NULL,canvas=NULL,fun.path=NULL,subdir=subdir,onefile=onefile,stamp.format=stamp.format,stamp.funs=stamp.funs,stamp.gg.style=stamp.gg.style,
-             file.stamp=if(length(file.stamp)==1) file.stamp else NULL)
+             file.stamp=file.stamp)
   }
   invisible(NULL)
 }
@@ -388,7 +417,7 @@ print1 <- function(plot){
 ##'
 ##' @keywords internal
 ## Don't export
-writeObj <- function(plot,file,script,time,model=model,onefile,use.names=FALSE,formats,canvas,quiet=FALSE,fun.path,subdir,name.all.pdf="all.pdf",method.png=c("ragg","png"),...){
+writeObj <- function(plot,file,script,time,model=model,onefile,use.names=FALSE,formats,canvas,quiet=FALSE,fun.path,subdir,name.all.pdf="all.pdf",method.png=c("ragg","png"),file.stamp=NULL,...){
   
   name.file.canvas <- NULL
   size <- NULL
@@ -521,7 +550,8 @@ writeObj <- function(plot,file,script,time,model=model,onefile,use.names=FALSE,f
         write1(plot=plot[[I]],type=type,size=size,subdir=subdir,
                fun.path=fun.path,
                script=script,time=time,model=model,
-               method.png=method.png,quiet=quiet,...)
+               method.png=method.png,quiet=quiet,
+               file.stamp=if(length(file.stamp)>=I) file.stamp[I] else NULL,...)
       })
     } else {
 
@@ -584,7 +614,8 @@ writeObj <- function(plot,file,script,time,model=model,onefile,use.names=FALSE,f
         subdir=subdir,
         fun.path=fun.path,
         script=script,time=time,model=model,
-        method.png=method.png,quiet=quiet,...
+        method.png=method.png,quiet=quiet,
+        file.stamp=if(length(file.stamp)) file.stamp[1] else NULL,...
       )
       ))
     ## allcombs[,write1(
@@ -684,10 +715,6 @@ write1 <- function(plot,fn=NULL,type=NULL,onefile=FALSE,size,script,time,model,q
   }
   if(!is.null(subdir) && subdir=="") subdir <- NULL
   method.png <- match.arg(method.png)
-  
-  plot <- ggstamp(plot,script=script,file=if(is.null(fn)) file.stamp else fn,time=time,model=model,size=size,
-                  stamp.format=stamp.format,stamp.funs=stamp.funs,
-                  stamp.gg.style=stamp.gg.style)
 
   dots <- try(list(...),silent=TRUE)
   if("try-error"%in%class(dots)) dots <- NULL
@@ -699,14 +726,16 @@ write1 <- function(plot,fn=NULL,type=NULL,onefile=FALSE,size,script,time,model,q
   }
   if(is.null(dir)) dir <- "."
 
-    ## if("fun.path"%in%names(dots) && !is.null(dots$fun.path)) {
-  ##   fun.path <- dots$fun.path
-  ##   dots$fun.path <- NULL
-  ## }
+  ## resolve the final output path before stamping, so the stamp shows
+  ## the path that is actually written
   if(missing(fun.path)) fun.path <- NULL
   if(!is.null(type) && type!="x11" && !is.null(fun.path)){
     fn <- applyFunPath(fun.path,name=fn,model=model,script=script,subdir=subdir,quiet=quiet)
   }
+
+  plot <- ggstamp(plot,script=script,file=if(is.null(fn)) file.stamp else fn,time=time,model=model,size=size,
+                  stamp.format=stamp.format,stamp.funs=stamp.funs,
+                  stamp.gg.style=stamp.gg.style)
 
   if(!is.null(fn)&&type!="x11"){
     dir.file <- dirname(fn)

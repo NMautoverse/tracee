@@ -15,6 +15,8 @@ datwrite(
   subdir = NULL,
   quiet = FALSE,
   fun.path = NULL,
+  save = TRUE,
+  show = !save,
   ...
 )
 }
@@ -41,10 +43,18 @@ Passed to \code{\link{pathFormat}}. Default (\code{NULL}) uses \code{file} as is
 
 \item{fun.path}{Deprecated. Use \code{path.format}.}
 
+\item{save}{Logical. If \code{FALSE}, nothing is written to disk.
+Default is \code{TRUE}.}
+
+\item{show}{Logical. If \code{TRUE}, the head of the data set is
+printed together with the file path it would be written to.
+Default is \code{!save}.}
+
 \item{...}{Additional arguments passed to NMwriteData}
 }
 \value{
-A list of results from NMwriteData calls
+A list of results from NMwriteData calls (\code{NULL}
+elements if \code{save=FALSE})
 }
 \description{
 This function writes data objects to files, with support for lists of data objects.

@@ -5,11 +5,23 @@
   exactly like saved outputs. Previously, plots shown by `ggwrite()` were
   not stamped, and only the first plot in a list was shown.
 
+* Stamps now show the final output file name, i.e. after `path.format`,
+  `dir`, and `model`/`script` have been applied, for all writers
+  (`ggwrite()`, `ftwrite()`, `writer()`, and `lwrite()`). Previously, the
+  stamp could show the name before formatting (e.g. "a_plot.png" instead
+  of "testOutput/model1/a_plot_model1.png").
+
 * `ftwrite()` and `lwrite()` now display flextables when `show=TRUE`,
   including inside loops and in knitr/rmarkdown documents. Previously
   the table was only returned and therefore not shown in many cases.
 
 * `lwrite()` no longer creates output directories when `save=FALSE`.
+
+* `datwrite()` gains `save` and `show` arguments. With `save=FALSE`,
+  nothing is written and the head of the data is printed. Previously,
+  `lwrite(..., save=FALSE)` failed for lists that included data sets.
+
+* `writer()` did not pass on arguments for data sets correctly.
 
 * `writeFlextab()` passed arguments to `ftwrite()` in the wrong order.
 

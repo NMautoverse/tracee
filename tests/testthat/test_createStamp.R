@@ -80,3 +80,42 @@ test_that("stampPosition",{
   expect_error(stampPosition(2))
   expect_error(stampPosition("top"))
 })
+
+test_that("stamp shows final file path (after path.format) in all writers",{
+  library(ggplot2)
+  p1 <- ggplot(data.frame(x=1,y=1),aes(x,y))+geom_point()
+  ft <- flextable::flextable(data.frame(a=1))
+  dir.out <- withr::local_tempdir()
+
+  files <- character()
+  testthat::local_mocked_bindings(createStamp=function(file=NULL,...){
+    files <<- c(files,if(is.null(file)) NA_character_ else file)
+    "stamp"
+  })
+  fmt <- "%model/%name_%model"
+  exp.gg <- file.path(dir.out,"model1/a_plot_model1.png")
+  exp.ft <- file.path(dir.out,"model1/a_ft_model1.png")
+
+  for(save in c(TRUE,FALSE)){
+    files <- character()
+    ggwrite(p1,file="a_plot.png",script="s.R",model="model1",
+            path.format=pathFormat(fmt,dir=dir.out),save=save,show=!save,quiet=TRUE)
+    expect_equal(unique(files),exp.gg,info=paste("ggwrite save",save))
+
+    files <- character()
+    ftwrite(ft,file="a_ft.png",script="s.R",model="model1",
+            path.format=pathFormat(fmt,dir=dir.out),save=save,show=!save,quiet=TRUE)
+    expect_equal(unique(files),exp.ft,info=paste("ftwrite save",save))
+
+    files <- character()
+    writer(p1,file="a_plot.png",script="s.R",model="model1",
+           path.format=pathFormat(fmt,dir=dir.out),save=save,show=!save,quiet=TRUE)
+    expect_equal(unique(files),exp.gg,info=paste("writer save",save))
+
+    files <- character()
+    lwrite(list(a_plot=p1,a_ft=ft),dir=dir.out,model="model1",script="s.R",
+           path.format=fmt,save=save,show=!save,quiet=TRUE)
+    expect_setequal(unique(files),c(exp.gg,exp.ft))
+    print(files)
+  }
+})

@@ -246,7 +246,15 @@ ftwriteOne <- function(ft,file,formats,save=TRUE,show=!save,quiet=FALSE,script,t
 
   if(!save) {
     ## stamp as if it had been saved, so the shown table matches the file
-    ft <- ftstamp(ft=ft,file=file,script=script,time=time,model=model,stamp.ft.style=stamp.ft.style,
+    file.stamp <- file
+    fmt.stamp <- if(missing(formats)||is.null(formats)) fnExtension(file) else formats[1]
+    if(!is.null(file.stamp) && length(fmt.stamp) && !is.na(fmt.stamp) && nzchar(fmt.stamp)){
+      file.stamp <- fnExtension(file.stamp,fmt.stamp)
+    } else if(!is.null(file.stamp)) {
+      file.stamp <- fnExtension(file.stamp,"png")
+    }
+    if(!is.null(fun.path)) file.stamp <- applyFunPath(fun.path,name=file.stamp,model=model,script=script,subdir=subdir,quiet=TRUE)
+    ft <- ftstamp(ft=ft,file=file.stamp,script=script,time=time,model=model,stamp.ft.style=stamp.ft.style,
                   stamp.format=stamp.format,stamp.funs=stamp.funs)
     if(show) showFlextable(ft)
     return(invisible(ft))
@@ -309,6 +317,25 @@ ftwriteOne <- function(ft,file,formats,save=TRUE,show=!save,quiet=FALSE,script,t
 ##' @keywords internal
 showFlextable <- function(ft){
   grid::grid.newpage()
-  grid::grid.draw(flextable::gen_grob(ft, fit = "auto", just = "center"))
+  ## pdf()/postscript() devices only know PostScript fonts and warn
+  ## about fonts like "DejaVu Sans" used by flextable. The table is
+  ## still drawn (with a fallback font), so muffle that warning only.
+  draw <- function(ft){
+    withCallingHandlers(
+      grid::grid.draw(flextable::gen_grob(ft, fit = "auto", just = "center")),
+      warning=function(w){
+        if(grepl("not found in PostScript font database",conditionMessage(w))){
+          invokeRestart("muffleWarning")
+        }
+      })
+  }
+  ## pdf()/postscript() devices (e.g. the default device in Rscript)
+  ## may fail with "invalid font type" for fonts like "DejaVu Sans".
+  ## Fall back to the generic "sans" family in that case.
+  res <- try(draw(ft), silent=TRUE)
+  if(inherits(res,"try-error")){
+    grid::grid.newpage()
+    draw(flextable::font(ft, fontname="sans", part="all"))
+  }
   invisible(NULL)
 }

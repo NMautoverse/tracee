@@ -170,8 +170,7 @@ writer <- function(x,file,formats.ft,formats.gg,formats.data,##script=NULL,time,
 
   
   if(class_x=="data.frame") {
-    dots <- dots[unique(names(dots)%in%c(
-
+    dots <- dots[names(dots)%in%unique(c(
       names(formals(NMwriteData)),
       names(formals(datwrite))
     ))]
